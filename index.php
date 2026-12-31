@@ -3,105 +3,65 @@ require 'connect.php';
 if (isset($_POST['add'])) {
 
 
-    $movieName = $_POST['movieName'];
-    $genre = $_POST['genre'];
-    $userID = $_POST['userID'];
-    $rating = $_POST['rating'];
+    $hotelname = $_POST['text input'];
+    $price= $_POST['number input'];
+    $city_id = $_POST['number input'];
+    
 
-
-    // Insert movie
-    $query = "INSERT INTO movies (movieName, genre)
-            VALUES (:movieName, :genre)";
-
-
-    $stmt = $pdo->prepare($query);
-
-
-    $stmt->execute([
-        ':movieName' => $movieName,
-        ':genre' => $genre
-    ]);
-
-
-    // Get the newly generated movie ID
-    $movieID = $pdo->lastInsertId();
-
-
-    // Insert rating
-    $query = "INSERT INTO ratings (userID, movieID, rating)
-            VALUES (:userID, :movieID, :rating)";
+    // Insert hotel
+    $query = "INSERT INTO exam_hotels (exam_hotels)
+            VALUES (:exam_hotels, :price)";
 
 
     $stmt = $pdo->prepare($query);
 
 
     $stmt->execute([
-        ':userID' => $userID,
-        ':movieID' => $movieID,
-        ':rating' => $rating
+        ':hotel_name' => $hotelName,
+        ':price' => $price
     ]);
 
 
+    // Get the newly generated exam_hotels
+    $hoteID= $pdo->lastInsertId();
 
-
-
-
-    header("Location: index.php");
     exit();
-}
 
 $sql = "SELECT
-            movies.movieID,
-            movies.movieName,
-            movies.genre,
-            ratings.userID,
-            ratings.rating
-        FROM movies
-        LEFT JOIN ratings
-        ON movies.movieID = ratings.movieID
-        ORDER BY movies.movieID";
+            exam_hotels.hotels_name,
+            exam_hotels.price,
+            exam_hotels.city_name,
+        
 
-
-$stmt = $pdo->prepare($sql);
-$stmt->execute();
-
-
-$movies = $stmt->fetchAll();
-?>
 
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Revision</title>
 </head>
 <body>
-<h1> Movie Rating App</h1>
+<h1> hotels</h1>
 <form method="POST">
-	<label> movie name:</label>
-	<input type="text" name="movieName">
+	<label> hotel_name:</label>
+	<input type="text" name="hotel_name">
 
-	<label> Genre:</label>
-	<input type="text" name="genre">
+	<label> price:</label>
+	<input type="text" name="price">
 
-	<label> UserID:</label>
-	<input type="number" name="userID" required>
+	<label> city_name:</label>
+	<input type="number" name="city_name" required>
 
-	<label> Ratings:</label>
-	<input type="number" min="1" max="10" name="rating">
-
-	<button type="submit" name="add"> Add Movie </button>
+	
 	
 </form>
 
 <table border="1">
         <tr>
-            <th>Movie ID</th>
-            <th>Movie Name</th>
-            <th>Genre</th>
-            <th>User ID</th>
-            <th>Rating</th>
+            <th>hotel_name</th>
+            <th>price</th>
+            <th>city_name</th>
+            
 
 
             <th>Action:Edit</th>
@@ -112,11 +72,10 @@ $movies = $stmt->fetchAll();
 
 	<table border="1">
         <tr>
-            <th>Movie ID</th>
-            <th>Movie Name</th>
-            <th>Genre</th>
-            <th>User ID</th>
-            <th>Rating</th>
+            <th>hotel_name</th>
+            <th>price</th>
+            <th>city_name</th>
+            
 
             <th>Action:Edit</th>
 
@@ -125,24 +84,23 @@ $movies = $stmt->fetchAll();
         </tr>
              <?php foreach ($movies as $movie) { ?>
             <tr>
-                <td><?= htmlspecialchars($movie['movieID']) ?></td>
-                <td><?= htmlspecialchars($movie['movieName']) ?></td>
-                <td><?= htmlspecialchars($movie['genre']) ?></td>
-                <td><?= htmlspecialchars($movie['userID']) ?></td>
-                <td><?= htmlspecialchars($movie['rating']) ?></td>
+                <td><?= htmlspecialchars($hotels['hotel_name']) ?></td>
+                <td><?= htmlspecialchars($hotels['price']) ?></td>
+                <td><?= htmlspecialchars($hotels['city_name']) ?></td>
+                
 
                                 <td>
-                    <a href="edit.php?id=<?= $movie['movieID'] ?>">Edit</a>
+                    <a href="edit.php?id=<?= $hotels['hotel-name'] ?>">Edit</a>
                 </td>
 
 
                 <td>
                     <form method="POST" action="delete.php">
-                        <input type="hidden" name="movieID"
-                            value="<?= $movie['movieID'] ?>">
+                        <input type="hidden" name="hotel_name"
+                            value="<?= $hotels['hotel_name'] ?>">
 
 
-                        <button type="submit" name="deleteMovie">Delete</button>
+                        <button type="submit" name="deletehotels">Delete</button>
                     </form>
                 </td>
             </tr>
